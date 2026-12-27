@@ -2,8 +2,9 @@
 
 [![Tests](https://github.com/Quasarier/upgrade-impact/actions/workflows/test.yml/badge.svg)](https://github.com/Quasarier/upgrade-impact/actions/workflows/test.yml)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-275D51)
-![Codex](https://img.shields.io/badge/Codex-output_checked-285D88)
-![Copilot](https://img.shields.io/badge/Copilot-skill_loaded-285D88)
+![Codex](https://img.shields.io/badge/Codex-demo_passed-267054)
+![Copilot](https://img.shields.io/badge/Copilot_CLI-demo_passed-267054)
+![OpenCode](https://img.shields.io/badge/OpenCode-demo_passed-267054)
 ![MIT](https://img.shields.io/badge/license-MIT-5A4678)
 
 Which breaking changes in an npm release affect your TypeScript project? This Codex skill pairs release-note excerpts with TypeScript compiler references, file locations and suggested verification steps.
@@ -21,7 +22,7 @@ The fictional demo-sdk upgrade changes three exports. The client includes aliase
 
 | Export | Result | Evidence |
 | --- | --- | --- |
-| send | Confirmed reference to removed API | Four calls, including the renamed call in [consumer.ts](examples/client/consumer.ts#L2) |
+| send | Confirmed reference to removed API | Four calls, including the renamed `post` call in [consumer.ts](examples/client/consumer.ts#L2) |
 | read | Review | [behavior.ts](examples/client/behavior.ts#L2) calls an API that now returns a Promise |
 | erase | No usage found | No matching symbol in this project |
 

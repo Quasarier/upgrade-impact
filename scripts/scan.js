@@ -78,16 +78,19 @@ export function scan(config, spec, notes) {
     }
     const matches = targets.get(symbol);
     if (!matches) return;
-    let use = 'reference';
+    const evidence = {...location(file, node.getStart()), use: 'reference'};
     if (ts.isImportSpecifier(parent) || ts.isExportSpecifier(parent)) {
       if (parent.propertyName === node) return;
-      use = ts.isImportSpecifier(parent) ? 'import' : 're-export';
+      evidence.use = ts.isImportSpecifier(parent) ? 'import' : 're-export';
     } else {
       const expr = (ts.isPropertyAccessExpression(parent) && parent.name === node) ||
         (ts.isElementAccessExpression(parent) && parent.argumentExpression === node) ? parent : node;
-      if (ts.isCallExpression(expr.parent) && expr.parent.expression === expr) use = 'call';
+      if (ts.isCallExpression(expr.parent) && expr.parent.expression === expr) {
+        evidence.use = 'call';
+        evidence.callee = expr.getText(file);
+      }
     }
-    for (const result of matches) result.evidence.push({...location(file,node.getStart()), use});
+    for (const result of matches) result.evidence.push(evidence);
   });
   for (const result of results) {
     if (result.evidence.length) result.status = result.kind === 'removed' ? 'confirmed' : 'review';

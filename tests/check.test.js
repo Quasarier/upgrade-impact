@@ -25,6 +25,12 @@ test('barrel', () => {
   assert.deepEqual(uses('barrel'), [[1,'re-export']]);
   assert.deepEqual(uses('consumer'), [[1,'import'],[2,'call']]);
 });
+test('call evidence keeps the local spelling through imports and barrels', () => {
+  const calls = send.evidence.filter(item => item.use === 'call');
+  assert.deepEqual(Object.fromEntries(calls.map(item => [item.file, item.callee])), {
+    'alias.ts': 'deliver', 'consumer.ts': 'post', 'direct.ts': 'send', 'namespace.ts': 'sdk.send'
+  });
+});
 test('namespace', () => assert.deepEqual(uses('namespace'), [[2,'call']]));
 test('unused binding', () => assert.deepEqual(uses('unused'), [[1,'import']]));
 test('shadowed parameter', () => assert.deepEqual(uses('shadow'), [[1,'import']]));

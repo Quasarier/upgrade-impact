@@ -20,7 +20,8 @@
           "file": "alias.ts",
           "line": 2,
           "column": 1,
-          "use": "call"
+          "use": "call",
+          "callee": "deliver"
         },
         {
           "file": "barrel.ts",
@@ -38,7 +39,8 @@
           "file": "consumer.ts",
           "line": 2,
           "column": 1,
-          "use": "call"
+          "use": "call",
+          "callee": "post"
         },
         {
           "file": "direct.ts",
@@ -50,13 +52,15 @@
           "file": "direct.ts",
           "line": 2,
           "column": 1,
-          "use": "call"
+          "use": "call",
+          "callee": "send"
         },
         {
           "file": "namespace.ts",
           "line": 2,
           "column": 5,
-          "use": "call"
+          "use": "call",
+          "callee": "sdk.send"
         },
         {
           "file": "shadow.ts",
@@ -89,7 +93,8 @@
           "file": "behavior.ts",
           "line": 2,
           "column": 1,
-          "use": "call"
+          "use": "call",
+          "callee": "read"
         }
       ],
       "status": "review"
