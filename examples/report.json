@@ -1,0 +1,108 @@
+{
+  "package": "demo-sdk",
+  "from": "1.0.0",
+  "to": "2.0.0",
+  "files": 9,
+  "results": [
+    {
+      "name": "send",
+      "kind": "removed",
+      "excerpt": "Removed send. Use publish instead.",
+      "verify": "Migrate calls and test message delivery.",
+      "evidence": [
+        {
+          "file": "alias.ts",
+          "line": 1,
+          "column": 18,
+          "use": "import"
+        },
+        {
+          "file": "alias.ts",
+          "line": 2,
+          "column": 1,
+          "use": "call"
+        },
+        {
+          "file": "barrel.ts",
+          "line": 1,
+          "column": 18,
+          "use": "re-export"
+        },
+        {
+          "file": "consumer.ts",
+          "line": 1,
+          "column": 10,
+          "use": "import"
+        },
+        {
+          "file": "consumer.ts",
+          "line": 2,
+          "column": 1,
+          "use": "call"
+        },
+        {
+          "file": "direct.ts",
+          "line": 1,
+          "column": 10,
+          "use": "import"
+        },
+        {
+          "file": "direct.ts",
+          "line": 2,
+          "column": 1,
+          "use": "call"
+        },
+        {
+          "file": "namespace.ts",
+          "line": 2,
+          "column": 5,
+          "use": "call"
+        },
+        {
+          "file": "shadow.ts",
+          "line": 1,
+          "column": 10,
+          "use": "import"
+        },
+        {
+          "file": "unused.ts",
+          "line": 1,
+          "column": 10,
+          "use": "import"
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "name": "read",
+      "kind": "review",
+      "excerpt": "read now returns a Promise.",
+      "verify": "Check consumers await the result.",
+      "evidence": [
+        {
+          "file": "behavior.ts",
+          "line": 1,
+          "column": 10,
+          "use": "import"
+        },
+        {
+          "file": "behavior.ts",
+          "line": 2,
+          "column": 1,
+          "use": "call"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "name": "erase",
+      "kind": "removed",
+      "excerpt": "Removed erase.",
+      "verify": "Check for deletion flows and test the replacement.",
+      "evidence": [],
+      "status": "no usage found"
+    }
+  ],
+  "uncertain": [],
+  "diagnostics": []
+}

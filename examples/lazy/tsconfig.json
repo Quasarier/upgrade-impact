@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2022",
+    "strict": true,
+    "skipLibCheck": true,
+    "paths": {
+      "demo-sdk": [
+        "../sdk.d.ts"
+      ]
+    }
+  }
+}

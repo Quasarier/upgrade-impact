@@ -1,0 +1,25 @@
+{
+  "package": "demo-sdk",
+  "from": "1.0.0",
+  "to": "2.0.0",
+  "changes": [
+    {
+      "name": "send",
+      "kind": "removed",
+      "excerpt": "Removed send. Use publish instead.",
+      "verify": "Migrate calls and test message delivery."
+    },
+    {
+      "name": "read",
+      "kind": "review",
+      "excerpt": "read now returns a Promise.",
+      "verify": "Check consumers await the result."
+    },
+    {
+      "name": "erase",
+      "kind": "removed",
+      "excerpt": "Removed erase.",
+      "verify": "Check for deletion flows and test the replacement."
+    }
+  ]
+}
