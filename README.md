@@ -1,5 +1,11 @@
 # upgrade-impact
 
+[![Tests](https://github.com/Quasarier/upgrade-impact/actions/workflows/test.yml/badge.svg)](https://github.com/Quasarier/upgrade-impact/actions/workflows/test.yml)
+![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-275D51)
+![Codex](https://img.shields.io/badge/Codex-output_checked-285D88)
+![Copilot](https://img.shields.io/badge/Copilot-skill_loaded-285D88)
+![MIT](https://img.shields.io/badge/license-MIT-5A4678)
+
 Which breaking changes in an npm release affect your TypeScript project? This Codex skill pairs release-note excerpts with TypeScript compiler references, file locations and suggested verification steps.
 
 ## Try the sample
@@ -21,17 +27,32 @@ The fictional demo-sdk upgrade changes three exports. The client includes aliase
 
 [Full JSON report](examples/report.json) · [Release notes](examples/notes.md) · [Change list](examples/changes.json)
 
-## Install for Codex
+## Install
 
-Clone into your personal skills directory. Run npm ci in the clone and start a fresh session.
+Run this from a project root with Git, Node.js 22+ and npm. It copies this skill into the project. Remove agent names you do not use. Review existing same-name folders before updating.
 
 ```sh
-git clone https://github.com/Quasarier/upgrade-impact.git ~/.agents/skills/upgrade-impact
-cd ~/.agents/skills/upgrade-impact
-npm ci --ignore-scripts
+npx --yes skills@1.12.2 add Quasarier/agent-skills --skill upgrade-impact --agent codex claude-code github-copilot opencode --copy -y
 ```
 
-Try “Use $upgrade-impact to review demo-sdk 1.0.0 to 2.0.0 against examples/client/tsconfig.json and examples/notes.md. Show confirmed references, uncertain cases and what to test.”
+For manual installation, copy the whole skill folder into the parent directory below. Start a new session in the project.
+
+| Agent | Project directory | How to use |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | Type `$` and choose the skill. |
+| Claude Code | `.claude/skills/` | Enter `/upgrade-impact` followed by the task. |
+| GitHub Copilot CLI | `.agents/skills/` | Check `copilot skill list` and request the skill by name. |
+| OpenCode | `.agents/skills/` | Ask the agent to load the skill by name. |
+
+For the upgrade scanner, run `npm ci --ignore-scripts` inside its installed folder once. The agent instructions include this step.
+
+## Demo
+
+From the skill directory, ask “Trace the removed demo-sdk export through the sample client.”
+
+**Sample result** · Four calls reference send, including a renamed call.
+
+[View all six skills and compatibility details](https://github.com/Quasarier/agent-skills#compatibility)
 
 ## Check a project
 
