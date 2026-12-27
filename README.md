@@ -7,6 +7,8 @@
 ![OpenCode](https://img.shields.io/badge/OpenCode-demo_passed-267054)
 ![MIT](https://img.shields.io/badge/license-MIT-5A4678)
 
+Assess npm breaking changes in a TypeScript project. Trace removed or changed APIs from release notes to imports and call sites, including aliases and re-exports. [View upgrade-impact on skills.sh](https://skills.sh/quasarier/agent-skills/upgrade-impact)
+
 Which breaking changes in an npm release affect your TypeScript project? This Codex skill pairs release-note excerpts with TypeScript compiler references, file locations and suggested verification steps.
 
 ## Try the sample
